@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="SeacoastBank online banking. Sign in to view your balance, move money, and review transactions.">
-  <title>SeacoastBank Online Banking</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312344D'/%3E%3Cpath d='M6 21c3.2-5.2 5.6-3 9.6-8.2C18.6 9.2 21 10 26 6' fill='none' stroke='%23C5D63A' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M6 26c3.2-4.4 5.6-2.6 9.6-7C18.6 15.4 21 16.2 26 12.4' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta name="description" content="Northwind Bank online banking demo. A fictional portfolio sample with a balance and recent transactions.">
+  <title>Northwind Bank Online Banking</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312344D'/%3E%3Cpath d='M16 5.5l4.2 10.5h-2.5L16 11.2 14.3 16H11.8L16 5.5z' fill='%23C5D63A'/%3E%3Cpath d='M16 26.5l-3.4-8.2h2.1L16 21.6l1.3-3.3h2.1L16 26.5z' fill='%23ffffff'/%3E%3C/svg%3E">
   <style>
     :root {
       --navy: #12344D;
@@ -38,6 +38,8 @@
     [hidden] { display: none !important; }
 
     body {
+      display: flex;
+      flex-direction: column;
       margin: 0;
       min-height: 100vh;
       background:
@@ -48,6 +50,13 @@
       font-size: 16px;
       line-height: 1.5;
       overflow-wrap: break-word;
+    }
+
+    .page-shell {
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+      min-width: 0;
     }
 
     body.lock { overflow: hidden; }
@@ -78,9 +87,10 @@
 
     .bar {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 8px 12px;
       min-height: 64px;
       padding-top: 10px;
       padding-bottom: 10px;
@@ -89,7 +99,7 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
     }
 
@@ -100,6 +110,40 @@
       font-size: 1.0625rem;
       font-weight: 700;
       letter-spacing: -0.03em;
+      white-space: nowrap;
+    }
+
+    .demo-badge {
+      display: inline-flex;
+      flex-shrink: 0;
+      align-items: center;
+      padding: 2px 8px;
+      border: 1px solid #C5D063;
+      border-radius: 999px;
+      background: #F3F7CC;
+      color: #3A4510;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    .bar-actions {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .header-greet {
+      margin: 0;
+      color: var(--navy);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      line-height: 1.2;
       white-space: nowrap;
     }
 
@@ -186,12 +230,28 @@
       box-shadow: 0 10px 36px rgba(16, 42, 67, 0.1);
     }
 
+    .card-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
     .login-card h2 {
-      margin-bottom: 18px;
+      min-width: 0;
       color: var(--navy);
-      font-size: clamp(1.35rem, 3vw, 1.5rem);
+      font-size: clamp(1.25rem, 3vw, 1.5rem);
       font-weight: 700;
       line-height: 1.25;
+    }
+
+    .demo-hint {
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      line-height: 1.4;
     }
 
     .form-error {
@@ -292,19 +352,6 @@
       outline-color: #fff;
     }
 
-    .acct-mask {
-      flex: 0 0 auto;
-      margin-top: 2px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      font-size: 0.8125rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      white-space: nowrap;
-    }
-
     .balance-label {
       margin-top: 20px;
       color: #E7EEF2;
@@ -320,6 +367,24 @@
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.03em;
       line-height: 1.1;
+    }
+
+    .acct-number {
+      margin-top: 10px;
+      color: #E7EEF2;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+    }
+
+    .site-footer {
+      flex-shrink: 0;
+      padding: 8px 0 20px;
+      color: var(--muted);
+      font-size: 0.8125rem;
+      line-height: 1.45;
+      text-align: center;
     }
 
     .section-title {
@@ -564,8 +629,10 @@
 
     @media (max-width: 360px) {
       .frame { padding-left: 12px; padding-right: 12px; }
-      .brand-name { font-size: 0.95rem; }
-      .btn-header { padding: 8px 12px; }
+      .logo { width: 28px; height: 28px; }
+      .brand-name { font-size: 0.875rem; }
+      .header-greet { font-size: 0.75rem; }
+      .btn-header { padding: 8px 10px; font-size: 0.8125rem; }
       .login-card { padding: 20px 16px 16px; }
       .balance-card { padding: 18px 14px 16px; }
       .tx { padding: 12px; }
@@ -578,13 +645,14 @@
       .dash { padding-top: 32px; padding-bottom: 64px; }
     }
 
-    @media (min-width: 800px) {
-      #loginView {
-        display: flex;
-        flex-direction: column;
-        min-height: calc(100vh - 68px);
-      }
+    #loginView,
+    #dashboardView {
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+    }
 
+    @media (min-width: 800px) {
       .login-main {
         grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
         gap: 48px;
@@ -623,16 +691,21 @@
       <div class="brand">
         <svg class="logo" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
           <rect width="40" height="40" rx="10" fill="#12344D"/>
-          <path d="M8 24c4-6.2 7-3.6 12-9.6 2.6-3.2 5.2-2.2 12-6" fill="none" stroke="#C5D63A" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M8 31c4-5.4 7-3 12-8.4 2.6-2.8 5.2-1.8 12-5.4" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M20 7l5.4 13.2h-3.2L20 13.8 17.8 20.2H14.6L20 7z" fill="#C5D63A"/>
+          <path d="M20 33l-4.2-10.2h2.6L20 27.2l1.6-4.4h2.6L20 33z" fill="#ffffff"/>
         </svg>
-        <span class="brand-name">SeacoastBank</span>
+        <span class="brand-name">Northwind Bank</span>
+        <span class="demo-badge">Demo</span>
       </div>
-      <button type="submit" class="btn btn-header" id="signInBtn" form="loginForm">Sign In</button>
-      <button type="button" class="btn btn-header" id="signOutBtn" hidden>Sign Out</button>
+      <div class="bar-actions">
+        <p class="header-greet" id="headerGreet" hidden>Welcome, Cynthia</p>
+        <button type="submit" class="btn btn-header" id="signInBtn" form="loginForm">Sign In</button>
+        <button type="button" class="btn btn-header" id="signOutBtn" hidden>Sign Out</button>
+      </div>
     </div>
   </header>
 
+  <div class="page-shell" id="pageShell">
   <div id="loginView">
     <main class="frame login-main">
       <section class="hero" aria-labelledby="heroTitle">
@@ -642,7 +715,11 @@
       </section>
 
       <section class="login-card" aria-labelledby="loginTitle">
-        <h2 id="loginTitle">Online Banking Login</h2>
+        <div class="card-title-row">
+          <h2 id="loginTitle">Online Banking Login</h2>
+          <span class="demo-badge">Demo</span>
+        </div>
+        <p class="demo-hint">Demo login: demo / demo123</p>
         <form id="loginForm" novalidate>
           <div id="loginError" class="form-error" role="alert" hidden></div>
           <div class="field">
@@ -668,10 +745,10 @@
             <p class="acct-kind">Personal Checking</p>
             <h1 id="acctName">Everyday Checking</h1>
           </div>
-          <p class="acct-mask">**** 4829</p>
         </div>
         <p class="balance-label">Available balance</p>
         <p class="balance-amount" id="balanceAmount" data-cents="231551">$2,315.51</p>
+        <p class="acct-number">Checking **** 4829</p>
       </section>
 
       <h2 class="section-title" id="actionsHeading">Quick actions</h2>
@@ -701,6 +778,11 @@
       <ul class="tx-list" id="txList" aria-labelledby="txHeading"></ul>
     </main>
   </div>
+  </div>
+
+  <footer class="site-footer" id="siteFooter">
+    <p class="frame">Portfolio demo. Northwind Bank is fictional; no real accounts or funds.</p>
+  </footer>
 
   <div id="welcome" class="welcome" role="status" aria-live="polite" hidden>
     <div class="welcome-card">
@@ -709,7 +791,7 @@
           <path d="M5 12.5l4.2 4.2L19 7.5" fill="none" stroke="#12344D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
-      <p class="welcome-kicker">SeacoastBank</p>
+      <p class="welcome-kicker">Northwind Bank</p>
       <h2 class="welcome-title">Welcome Cynthia</h2>
       <p class="welcome-sub">You are signed in to online banking.</p>
     </div>
@@ -758,8 +840,8 @@
   </div>
 
   <script>
-    const VALID_USER = 'Cyncynthis';
-    const VALID_PASS = 'Theceecee';
+    const VALID_USER = 'demo';
+    const VALID_PASS = 'demo123';
     const MAX_CENTS = 100000000;
 
     const ACTIONS = {
@@ -783,11 +865,13 @@
       }
     };
 
-    const INITIAL_TX = [
-      { title: 'Coastal Coffee', when: 'Today', status: 'pending', cents: 645, credit: false },
-      { title: 'Payroll Deposit', when: 'Dec 8', status: 'completed', cents: 185000, credit: true },
-      { title: 'Harbor Market', when: 'Dec 7', status: 'completed', cents: 4218, credit: false },
-      { title: 'City Utilities', when: 'Dec 5', status: 'completed', cents: 8640, credit: false }
+    const START_BALANCE = 231551;
+    const SAMPLE_TX = [
+      { title: 'Corner Coffee', daysAgo: 0, status: 'pending', cents: 475, credit: false },
+      { title: 'Green Market Groceries', daysAgo: 1, status: 'completed', cents: 6428, credit: false },
+      { title: 'Payroll Deposit', daysAgo: 3, status: 'completed', cents: 184216, credit: true },
+      { title: 'Monthly Rent', daysAgo: 5, status: 'completed', cents: 115000, credit: false },
+      { title: 'City Power and Light', daysAgo: 8, status: 'completed', cents: 8612, credit: false }
     ];
 
     const loginView = document.getElementById('loginView');
@@ -799,6 +883,8 @@
     const loginError = document.getElementById('loginError');
     const signInBtn = document.getElementById('signInBtn');
     const signOutBtn = document.getElementById('signOutBtn');
+    const headerGreet = document.getElementById('headerGreet');
+    const siteFooter = document.getElementById('siteFooter');
     const welcome = document.getElementById('welcome');
     const balanceAmount = document.getElementById('balanceAmount');
     const txList = document.getElementById('txList');
@@ -904,10 +990,39 @@
       return '';
     }
 
+    function formatWhen(daysAgo) {
+      if (daysAgo === 0) return 'Today';
+      if (daysAgo === 1) return 'Yesterday';
+      const date = new Date();
+      date.setHours(12, 0, 0, 0);
+      date.setDate(date.getDate() - daysAgo);
+      return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    }
+
+    function renderInitialTransactions() {
+      txList.replaceChildren();
+      SAMPLE_TX.forEach(function (tx) {
+        txList.appendChild(renderTransaction({
+          title: tx.title,
+          when: formatWhen(tx.daysAgo),
+          status: tx.status,
+          cents: tx.cents,
+          credit: tx.credit
+        }));
+      });
+    }
+
+    function resetSessionData() {
+      balanceCents = START_BALANCE;
+      renderBalance();
+      renderInitialTransactions();
+    }
+
     function setAppInactive(inactive) {
       topbar.inert = inactive;
       loginView.inert = inactive;
       dashboardView.inert = inactive;
+      siteFooter.inert = inactive;
       document.body.classList.toggle('lock', inactive);
     }
 
@@ -919,6 +1034,7 @@
       loginView.hidden = true;
       signInBtn.hidden = true;
       signOutBtn.hidden = false;
+      headerGreet.hidden = false;
       dashboardView.hidden = true;
       closeAction({ restore: false });
       setAppInactive(true);
@@ -946,7 +1062,9 @@
       loginView.hidden = false;
       signOutBtn.hidden = true;
       signInBtn.hidden = false;
+      headerGreet.hidden = true;
       setAppInactive(false);
+      resetSessionData();
       clearLoginError();
       loginForm.reset();
       window.scrollTo(0, 0);
@@ -1118,9 +1236,7 @@
       if (event.key === 'Escape' && !actionModal.hidden) closeAction();
     });
 
-    INITIAL_TX.forEach(function (tx) {
-      txList.appendChild(renderTransaction(tx));
-    });
+    renderInitialTransactions();
     renderBalance();
   </script>
 </body>
