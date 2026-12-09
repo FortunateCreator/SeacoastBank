@@ -41,18 +41,22 @@
 
     .welcome-msg {
       display: none;
+      position: fixed;
+      inset: 0;
+      background: white;
+      z-index: 300;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 8px 16px 4px;
-      font-size: 15px;
+      gap: 12px;
+      font-size: 28px;
       font-weight: 600;
       color: var(--primary);
-      cursor: pointer;
+      animation: popIn 0.4s ease;
     }
-
-    .welcome-msg span {
-      white-space: nowrap;
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
     }
 
     .logo-container {
@@ -857,12 +861,17 @@
       document.getElementById('loader').classList.add('active');
       setTimeout(() => {
         document.getElementById('loader').classList.remove('active');
-        signInBtn.style.display = 'none';
-        signOutBtn.style.display = 'block';
         welcomeMsg.style.display = 'flex';
-        banner.classList.add('hidden');
-        banner.style.display = 'none';
-        dashboard.classList.add('active');
+        setTimeout(() => {
+          welcomeMsg.style.display = 'none';
+          document.querySelector('header').style.display = 'none';
+          document.querySelector('.nav').style.display = 'none';
+          document.getElementById('heroSection').style.display = 'none';
+          banner.style.display = 'none';
+          document.querySelector('.accessibility').style.display = 'none';
+          document.querySelector('.chat-bubble').style.display = 'none';
+          dashboard.classList.add('active');
+        }, 2000);
       }, 2000);
     }
 
@@ -896,11 +905,15 @@
     }
 
     function doLogout() {
+      document.querySelector('header').style.display = '';
+      document.querySelector('.nav').style.display = '';
+      document.getElementById('heroSection').style.display = '';
+      banner.style.display = '';
+      document.querySelector('.accessibility').style.display = '';
+      document.querySelector('.chat-bubble').style.display = '';
       signInBtn.style.display = 'block';
       signOutBtn.style.display = 'none';
       welcomeMsg.style.display = 'none';
-      banner.classList.remove('hidden');
-      banner.style.display = '';
       dashboard.classList.remove('active');
     }
 
